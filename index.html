@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="theme is-intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEON</title>
+  <link rel="preconnect" href="https://www.datocms-assets.com">
+  <link rel="preconnect" href="https://www.neonrated.com" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+  <!-- Écran d'intro : vidéo plein écran, puis bascule vers l'accueil -->
+  <div class="intro" id="intro" role="dialog" aria-label="Introduction">
+    <video class="intro__video" id="introVideo" muted playsinline preload="auto"></video>
+    <div class="intro__loader" id="introLoader">
+      <div class="intro__logo" id="introLogo"></div>
+      <span class="intro__count type-label" id="introCount">0%</span>
+    </div>
+    <div class="intro__ui">
+      <button type="button" class="intro__btn type-label" id="introSound" aria-pressed="false">Son off</button>
+      <button type="button" class="intro__btn type-label" id="introSkip">Passer l'intro →</button>
+    </div>
+    <div class="intro__bar" id="introBar"></div>
+  </div>
+  <header class="header" id="header"></header>
+  <div class="overlay" id="overlay"></div>
+
+  <main>
+    <section class="slider" id="slider" tabindex="0" aria-roledescription="carousel" aria-label="Films à l'affiche"></section>
+    <div class="page">
+      <div class="page__sections" id="sections"></div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <!-- Librairies : scroll fluide (Lenis, comme l'original) et lecture HLS des bandes-annonces Mux -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* =========================================================
+   NEON — Design tokens
+   Valeurs extraites telles quelles de neonrated.com
+   (feuilles CSS Next.js/Tailwind, novembre 2026)
+   ========================================================= */
+
+/* ---------- Polices ----------
+   Girott (titres) et Focal (texte) sont des polices commerciales
+   servies par neonrated.com (CORS ouvert). Pour un usage hors
+   maquette, il faut une licence ou une police de remplacement. */
+@font-face {
+  font-family: "Girott";
+  src: url("https://www.neonrated.com/_next/static/media/59a51ae1c8ec8eb0-s.p.woff") format("woff");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Girott";
+  src: url("https://www.neonrated.com/_next/static/media/e960aad8996ef874-s.p.woff") format("woff");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Girott Fallback";
+  src: local("Arial");
+  ascent-override: 154.31%; descent-override: 38.58%;
+  line-gap-override: 0%; size-adjust: 62.21%;
+}
+@font-face {
+  font-family: "Focal";
+  src: url("https://www.neonrated.com/_next/static/media/d94b9602befe191d-s.p.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Focal";
+  src: url("https://www.neonrated.com/_next/static/media/c54e7f7901d9f8fe-s.p.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Focal";
+  src: url("https://www.neonrated.com/_next/static/media/c166c9181c1f558a-s.p.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Focal Fallback";
+  src: local("Arial");
+  ascent-override: 100.73%; descent-override: 25.93%;
+  line-gap-override: 0%; size-adjust: 100.26%;
+}
+
+:root {
+  /* Familles */
+  --font-girott: "Girott", "Girott Fallback", sans-serif;   /* titres, display */
+  --font-focal:  "Focal", "Focal Fallback", sans-serif;     /* texte, UI, labels */
+
+  /* Couleurs de base */
+  --background: #fff;
+  --foreground: #000;
+  --color-grey:  #f3f3f3;   /* fond des cartes / placeholders */
+  --color-blue:  #2195d8;
+  --color-green: #aeff00;
+  --color-pink:  #ec71da;
+  --color-red:   #d50000;
+  --color-error: #b20000;
+
+  /* Lignes & surfaces (utilisées partout en rgba) */
+  --line-05: rgba(0, 0, 0, .05);   /* bordure header, boutons flèches */
+  --line-10: rgba(0, 0, 0, .10);   /* bordures footer, séparateurs menu */
+  --line-20: rgba(0, 0, 0, .20);
+  --line-50: rgba(0, 0, 0, .50);   /* hover des boutons flèches */
+  --veil-20: rgba(0, 0, 0, .20);   /* voile sur les images (bg-black/20) */
+  --overlay: rgba(0, 0, 0, .40);   /* fond derrière le menu ouvert */
+  --white-10: rgba(255, 255, 255, .10);
+  --white-20: rgba(255, 255, 255, .20);
+  --white-40: rgba(255, 255, 255, .40);
+
+  /* Thème dynamique : change à chaque slide du hero
+     (header, menu, dots, barre de progression, CTA) */
+  --theme-primary: #fff;
+  --theme-secondary: #000;
+
+  /* Courbes d'animation */
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);      /* expo-out doux */
+  --ease-snappy:     cubic-bezier(0.19, 1, 0.22, 1);     /* expo-out vif (défaut du site) */
+  --ease-anticipate: cubic-bezier(1, -0.4, 0.35, 0.95);  /* recul puis départ */
+  --ease-tw:         cubic-bezier(0.4, 0, 0.2, 1);       /* transition Tailwind par défaut */
+  --ease-spring: linear(0 0%,0.0059 1%,0.0225 2%,0.0479 3%,0.0806 4%,0.1191 5%,0.1621 6%,0.2085 7%,0.2573 8%,0.3075 9%,0.3583 10%,0.4092 11%,0.4593 12%,0.5084 13%,0.556 14%,0.6018 15%,0.6454 16%,0.6867 17%,0.7256 18%,0.762 19%,0.7958 20%,0.827 21%,0.8557 22%,0.8818 23%,0.9054 24%,0.9267 25%,0.9457 26%,0.9626 27%,0.9774 28%,0.9903 29%,1.0014 30%,1.0109 31%,1.0189 32%,1.0255 33%,1.0308 34%,1.035 35%,1.0382 36%,1.0404 37%,1.0419 38%,1.0427 39%,1.0428 40%,1.0425 41%,1.0417 42%,1.0405 43%,1.0391 44%,1.0374 45%,1.0355 46%,1.0335 47%,1.0314 48%,1.0292 49%,1.027 50%,1.0249 51%,1.0227 52%,1.0206 53%,1.0186 54%,1.0167 55%,1.0148 56%,1.0131 57%,1.0114 58%,1.0099 59%,1.0085 60%,1.0071 61%,1.0059 62%,1.0048 63%,1.0039 64%,1.003 65%,1.0022 66%,1.0015 67%,1.0008 68%,1.0003 69%,0.9998 70%,0.9995 71%,0.9991 72%,0.9989 73%,0.9986 74%,0.9985 75%,0.9983 76%,0.9983 77%,0.9982 78%,0.9982 79%,0.9982 80%,0.9982 81%,0.9982 82%,0.9983 83%,0.9983 84%,0.9984 85%,0.9985 86%,0.9986 87%,0.9987 88%,0.9988 89%,0.9989 90%,0.999 91%,0.999 92%,0.9991 93%,0.9992 94%,0.9993 95%,0.9994 96%,0.9995 97%,0.9995 98%,0.9996 99%,0.9997 100%);
+
+  /* Mouvement global (0 si l'utilisateur réduit les animations) */
+  --motion: 1;
+
+  /* Mise en page — mobile d'abord (html = 10px, donc 1rem = 10px) */
+  --page-gap-x: 2rem;
+  --page-gap-y: 7rem;
+  --page-padding-y: 12rem;
+  --page-padding-top: 12rem;
+  --page-padding-top-xl: 22rem;
+  --card-gap: 1.6rem;
+  --radius-card: 0.8rem;
+  --radius-header: 3px;
+  --radius-btn: 0.4rem;
+  --header-w: 35rem;
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --page-gap-x: 3rem;
+    --page-gap-y: 7rem;
+    --page-padding-top: 20rem;
+    --page-padding-top-xl: 21rem;
+    --card-gap: 2.4rem;
+  }
+}
+@media screen and (min-width: 1024px) {
+  :root {
+    --page-gap-y: 14rem;
+    --page-padding-top: 13.5rem;
+    --card-gap: 3.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0; }
+}
